@@ -30,7 +30,7 @@ export function HomeInsights() {
       data-rail="Insights"
       data-rail-description="Ideas for growth."
       aria-labelledby="home-insights"
-      className="home-insights pt-20 md:pt-25 lg:pt-30"
+      className="home-insights"
     >
       <div className="page-x relative flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between md:gap-8">
         <SectionTitle eyebrow="Insights" title={insightsTitle} id="home-insights" className="min-w-0 max-w-200" />

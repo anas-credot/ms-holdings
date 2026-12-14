@@ -43,6 +43,13 @@ export function HomeFilm() {
       p = NaN;
     };
 
+    const fit = () =>
+      root.style.setProperty("--film-gap", pin.matches ? `${(box.clientHeight - film.offsetHeight) / 2}px` : "0px");
+    fit();
+    const resized = new ResizeObserver(fit);
+    resized.observe(box);
+    resized.observe(film);
+
     const tick = (now: number) => {
       frameId = 0;
       if (!near) return;
@@ -87,6 +94,7 @@ export function HomeFilm() {
     view.observe(film);
     const change = () => {
       reset();
+      fit();
       sync.current();
       start();
     };
@@ -102,6 +110,7 @@ export function HomeFilm() {
       cancelAnimationFrame(frameId);
       nearby.disconnect();
       view.disconnect();
+      resized.disconnect();
       pin.removeEventListener("change", change);
       document.removeEventListener("visibilitychange", visibility);
       clip.removeEventListener("play", on);
@@ -116,7 +125,7 @@ export function HomeFilm() {
   };
 
   return (
-    <section ref={section} id="film" aria-label="MS Holdings film" className="home-film pt-20 md:pt-25 lg:pt-30">
+    <section ref={section} id="film" aria-label="MS Holdings film" className="home-film py-20 md:py-25 lg:py-30">
       <div className="home-film-track">
         <div ref={stage} className="home-film-stage">
           <div className="page-x">
