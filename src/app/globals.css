@@ -3031,6 +3031,11 @@ html:has(#site-menu:popover-open) :is(.site-header, .live-chat) {
 .site-footer-link {
   display: inline-flex;
   min-height: 2.25rem;
+
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+
   align-items: center;
   font-size: var(--text-paragraph-sm);
   color: rgb(255 255 255 / 0.85);

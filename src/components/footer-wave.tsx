@@ -32,6 +32,7 @@ export function FooterWave() {
     let odd = false;
     let shown = false;
     let reveal = "";
+    let drawn = -1;
     let frame = 0;
 
     const level = () =>
@@ -63,8 +64,10 @@ export function FooterWave() {
         canvas.classList.toggle("site-footer-tide-flat", cur > 0.5);
         return;
       }
+      if (reduce.matches && cur === drawn) return;
       odd = !odd;
       if (coarse && odd && target === cur) return;
+      drawn = cur;
       state.p = quadInOut(clamp(cur / 0.75));
       state.lift = 0.5 * clamp((cur - 0.75) / 0.25);
       sea.draw(reduce.matches ? 4 : (now - t0) / 1000, state);
@@ -80,6 +83,7 @@ export function FooterWave() {
           cur = 0;
           paint(0);
           state.p = 0;
+          drawn = -1;
           sea?.draw(0, state);
         }
       },

@@ -13,6 +13,7 @@ export function HomeFilm() {
   const video = useRef<HTMLVideoElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const wanted = useRef(true);
+  const primed = useRef(false);
   const sync = useRef(() => {});
   const [playing, setPlaying] = useState(false);
 
@@ -24,7 +25,10 @@ export function HomeFilm() {
     if (!root || !box || !film || !clip || !toggle.current) return;
     const release = liquidGlass(toggle.current, LENS);
     const pin = matchMedia(PIN);
-    wanted.current = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!primed.current) {
+      primed.current = true;
+      wanted.current = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
     clip.muted = true;
     let near = false;
     let seen = false;
