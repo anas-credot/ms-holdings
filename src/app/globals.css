@@ -518,7 +518,7 @@ html.loader-lock {
       margin 0.35s var(--ease-out-expo);
   }
 
-  .site-cursor:is([data-hover="link"], [data-hover="media"]) .site-cursor-dot {
+  .site-cursor:is([data-hover="link"], [data-hover="media"], [data-hover="label"]) .site-cursor-dot {
     width: 0;
     height: 0;
     margin: 0;
@@ -546,6 +546,35 @@ html.loader-lock {
 
   .site-cursor-ring[data-liquid] {
     background: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.016));
+  }
+
+  .site-cursor-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-left: 0.3em;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 0.35s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo);
+  }
+
+  .site-cursor[data-hover="label"] .site-cursor-label {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-cursor[data-hover="label"] .site-cursor-ring {
+    background: rgb(0 0 0 / 0.34);
   }
 
   .site-cursor-ring svg {

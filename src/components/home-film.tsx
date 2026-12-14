@@ -129,7 +129,15 @@ export function HomeFilm() {
       <div className="home-film-track">
         <div ref={stage} className="home-film-stage">
           <div className="page-x">
-            <div ref={frame} data-cursor-media className="home-film-frame">
+            <div
+              ref={frame}
+              data-cursor-media
+              data-cursor-label={playing ? "Pause" : "Play"}
+              onClick={(e) => {
+                if (!(e.target as Element).closest("button")) flip();
+              }}
+              className="home-film-frame"
+            >
               <video
                 ref={video}
                 muted
