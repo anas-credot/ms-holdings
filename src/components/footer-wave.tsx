@@ -12,16 +12,33 @@ export function FooterWave() {
   useEffect(() => {
     const canvas = ref.current;
     const footer = canvas?.parentElement;
-    if (!canvas || !footer) return;
+    const body = footer?.querySelector<HTMLElement>(".site-footer-body");
+    if (!canvas || !footer || !body) return;
     const sea = liquidSea(canvas);
     const state: SeaState = { p: 0, lift: 0, hy: 0, hs: 1, pos: [0.5, 0.5] };
     footer.toggleAttribute("data-wave", true);
     const coarse = !matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const size = () => sea?.resize(Math.min(devicePixelRatio || 1, coarse ? 1 : 1.5));
-    const ro = new ResizeObserver(size);
+    let mark = 1;
+    let span = 1;
+    const measure = () => {
+      const h = innerHeight;
+      const content = body.offsetHeight - parseFloat(getComputedStyle(body).paddingTop);
+      const fit = content <= h - 112;
+      if (fit !== footer.hasAttribute("data-fit")) footer.toggleAttribute("data-fit", fit);
+      span = Math.max(1, footer.offsetHeight);
+      const pad = parseFloat(getComputedStyle(body).paddingTop);
+      mark = Math.min(span - 1, fit ? content : pad + 0.25 * h);
+    };
+    const ro = new ResizeObserver(() => {
+      size();
+      measure();
+    });
     ro.observe(canvas);
+    ro.observe(body);
     size();
+    measure();
     const t0 = performance.now();
     let cur = 0;
     let last = 0;
@@ -30,7 +47,10 @@ export function FooterWave() {
     let shown = false;
     let frame = 0;
 
-    const level = () => clamp(1 - footer.getBoundingClientRect().top / innerHeight);
+    const level = () => {
+      const s = innerHeight - footer.getBoundingClientRect().top;
+      return clamp(s < mark ? (0.5 * s) / mark : 0.5 + (0.5 * (s - mark)) / Math.max(1, span - mark));
+    };
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -39,8 +59,8 @@ export function FooterWave() {
       const target = level();
       cur = reduce.matches ? target : cur + (target - cur) * (1 - Math.exp(-dt / 0.35));
       if (Math.abs(target - cur) < 0.0005) cur = target;
-      if (cur > 0.75 !== risen && (cur > 0.75 || cur < 0.45)) {
-        risen = cur > 0.75;
+      if (cur > 0.5 !== risen && (cur > 0.5 || cur < 0.35)) {
+        risen = cur > 0.5;
         footer.toggleAttribute("data-risen", risen);
       }
       if (cur > 0 !== shown) {
@@ -53,8 +73,8 @@ export function FooterWave() {
       }
       odd = !odd;
       if (coarse && odd && target === cur) return;
-      state.p = quadInOut(clamp(cur / 0.75));
-      state.lift = 0.5 * clamp((cur - 0.75) / 0.25);
+      state.p = quadInOut(cur);
+      state.lift = 0.5 * clamp((cur - 0.8) / 0.2);
       sea.draw(reduce.matches ? 4 : (now - t0) / 1000, state);
     };
 
@@ -83,6 +103,7 @@ export function FooterWave() {
       ro.disconnect();
       footer.removeAttribute("data-wave");
       footer.removeAttribute("data-risen");
+      footer.removeAttribute("data-fit");
     };
   }, []);
 

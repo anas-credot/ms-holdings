@@ -9,7 +9,7 @@
 - Copy comes from the live site. Proofreading fixes (docs/proofreading-report.md) are applied only after client approval.
 - Site facts: `src/config/site.ts`. Pages and nav order: `src/config/sitemap.ts`.
 - Page side spacing: wrap content in `page-x` (60px each side from 1024px, 24px below; content at most 92rem wide).
-- Fonts (`src/app/fonts.ts`): Raleway primary (`font-sans`, body) and Mona Sans secondary (`font-display`, h1–h6), both from `next/font/google`. Don't add others.
+- Font (`src/app/fonts.ts`): Mona Sans only, from `next/font/google`, for body (`font-sans`) and headings (`font-display`, h1–h6). Don't add others.
 - Eyebrow above a title: 12px gap from 1024px, 10px from 768px, 8px on phones (`mt-2 md:mt-2.5 lg:mt-3` on the title).
 - Page loader: `<SiteLoader />` in the root layout. Water rises and the MS mark is written in smoke on first load; the water covers every page change. Scroll is locked with `html.loader-lock`; entrance reveals wait for `html:not(.loader-cover)` (on while the water covers the page). Mark an image the loader must wait for with `data-loader-wait`. See README "Page loader".
 - Header: `<SiteHeader />` in the root layout; nav from `src/config/sitemap.ts`. Offset page content by `var(--header-gap)+var(--header-h)`. From 1024px it shrinks to a compact pill on scroll down (`data-compact`); below, it hides. It also hides over the home Who we are ring (`html.header-off`). See README "Header".

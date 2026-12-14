@@ -29,7 +29,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -2978,6 +2978,12 @@ html:has(#site-menu:popover-open) :is(.site-header, .live-chat) {
   @media (min-width: 64rem) {
     padding-top: 44svh;
   }
+}
+
+.site-footer[data-fit] .site-footer-body {
+  position: sticky;
+  bottom: 0;
+  padding-top: 0;
 }
 
 .site-footer-grid {

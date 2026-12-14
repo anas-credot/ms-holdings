@@ -1,10 +1,4 @@
-import { Mona_Sans, Raleway } from "next/font/google";
-
-export const raleway = Raleway({
-  subsets: ["latin"],
-  variable: "--font-raleway",
-  display: "swap",
-});
+import { Mona_Sans } from "next/font/google";
 
 export const monaSans = Mona_Sans({
   subsets: ["latin"],
@@ -12,4 +6,4 @@ export const monaSans = Mona_Sans({
   display: "swap",
 });
 
-export const fontVariables = `${raleway.variable} ${monaSans.variable}`;
+export const fontVariables = monaSans.variable;
